@@ -217,6 +217,7 @@ def main():
     # Start event loop
     global game_over
     global win_game
+    global collected
     running = True
     while running:
         # Define key press behavior
@@ -282,10 +283,12 @@ def main():
             enemy3 = Enemy((737, 350))
             enemypath3 = EnemyMovement(path3)
             enemies = [enemy1, enemy2, enemy3]
+            collectibles.empty()
             collectible1 = Collectible((137, 450))
             collectible2 = Collectible((437, 150))
             collectible3 = Collectible((837, 450))
             collectibles.add(collectible1, collectible2, collectible3)
+            collected = 0
             game_over = False
         if win_game == True:
             font_1 = pygame.font.SysFont("Arial", 200)
@@ -303,10 +306,12 @@ def main():
             enemy3 = Enemy((737, 350))
             enemypath3 = EnemyMovement(path3)
             enemies = [enemy1, enemy2, enemy3]
+            collectibles.empty()
             collectible1 = Collectible((137, 450))
             collectible2 = Collectible((437, 150))
             collectible3 = Collectible((837, 450))
             collectibles.add(collectible1, collectible2, collectible3)
+            collected = 0
             win_game = False
         # Flip displays
         pygame.display.flip()
