@@ -3,6 +3,7 @@ import sys
 import itertools
 
 game_over = False
+win_game = False
 
 class Character(pygame.sprite.Sprite):
 
@@ -190,6 +191,7 @@ def main():
     screen = pygame.display.set_mode(resolution)
     # Start event loop
     global game_over
+    global win_game
     running = True
     while running:
         # Define key press behavior
@@ -258,6 +260,7 @@ def main():
             collectible1 = Collectible((137, 450))
             collectible2 = Collectible((437, 150))
             collectible3 = Collectible((837, 450))
+            collectibles.add(collectible1, collectible2, collectible3)
             game_over = False
         # Flip displays
         pygame.display.flip()
