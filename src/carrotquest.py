@@ -23,7 +23,7 @@ class Character(pygame.sprite.Sprite):
     def draw(self, surface):
         surface.blit(self.surface, self.rect)
 
-    def _update_pos_right(self, surface, targets):
+    def _update_pos_right(self, surface, targets, collectibles):
         self.prev_pos = self.rect.center
         self.rect.x += 100
         surface.blit(self.surface, self.rect)
@@ -34,7 +34,7 @@ class Character(pygame.sprite.Sprite):
                 game_over = True
         
 
-    def _update_pos_up(self,surface, targets):
+    def _update_pos_up(self,surface, targets, collectibles):
         self.prev_pos = self.rect.center
         self.rect.y -= 100
         surface.blit(self.surface, self.rect)
@@ -43,8 +43,17 @@ class Character(pygame.sprite.Sprite):
             if expanded_rect.clipline(self.prev_pos, self.rect.center):
                 global game_over
                 game_over = True
+        pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
+        for object in pick_up:
+            print("Picked up!")
+            object.change_color()
+            
 
-    def _update_pos_left(self, surface, targets):
+        
+                
+            
+
+    def _update_pos_left(self, surface, targets, collectibles):
         self.prev_pos = self.rect.center
         self.rect.x -= 100
         surface.blit(self.surface, self.rect)
@@ -54,7 +63,7 @@ class Character(pygame.sprite.Sprite):
                 global game_over
                 game_over = True
 
-    def _update_pos_down(self, surface, targets):
+    def _update_pos_down(self, surface, targets, collectibles):
         self.prev_pos = self.rect.center
         self.rect.y += 100
         surface.blit(self.surface, self.rect)
@@ -88,6 +97,7 @@ class Enemy(pygame.sprite.Sprite):
         surface.blit(self.surface, self.rect)
 
 
+
 class EnemyMovement():
     def __init__(self, path):
         self.cycler = itertools.cycle(path)
@@ -111,6 +121,9 @@ class Collectible(pygame.sprite.Sprite):
 
     def draw(self, surface):
         surface.blit(self.surface, self.rect)
+
+    def change_color(self):
+        self.surface.fill(pygame.Color(0, 150, 0))
 
     
 def create_level_geo(screen):
@@ -162,6 +175,8 @@ def main():
     collectible1 = Collectible((137, 450))
     collectible2 = Collectible((437, 150))
     collectible3 = Collectible((837, 450))
+    collectibles = pygame.sprite.Group()
+    collectibles.add(collectible1, collectible2, collectible3)
     # Set up clock
     clock = pygame.time.Clock()
     dt = 0
@@ -179,7 +194,7 @@ def main():
                 running = False
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_RIGHT:
-                    character._update_pos_right(screen, enemies)
+                    character._update_pos_right(screen, enemies, collectibles)
                     new_pos = enemypath1.get_next_path()
                     enemy1.update_position(new_pos, screen)
                     new_pos1 = enemypath2.get_next_path()
@@ -188,7 +203,7 @@ def main():
                     enemy3.update_position(new_pos2, screen)
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_UP:
-                    character._update_pos_up(screen, enemies)
+                    character._update_pos_up(screen, enemies, collectibles)
                     new_pos = enemypath1.get_next_path()
                     enemy1.update_position(new_pos, screen)
                     new_pos1 = enemypath2.get_next_path()
@@ -197,7 +212,7 @@ def main():
                     enemy3.update_position(new_pos2, screen)
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_LEFT:
-                    character._update_pos_left(screen, enemies)
+                    character._update_pos_left(screen, enemies, collectibles)
                     new_pos = enemypath1.get_next_path()
                     enemy1.update_position(new_pos, screen)
                     new_pos1 = enemypath2.get_next_path()
@@ -206,7 +221,7 @@ def main():
                     enemy3.update_position(new_pos2, screen)
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_DOWN:
-                    character._update_pos_down(screen, enemies)
+                    character._update_pos_down(screen, enemies, collectibles)
                     new_pos = enemypath1.get_next_path()
                     enemy1.update_position(new_pos, screen)
                     new_pos1 = enemypath2.get_next_path()
