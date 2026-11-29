@@ -95,12 +95,14 @@ class EnemyMovement():
     def get_next_path(self):
         return next(self.cycler)
 
-class Collectible():
+class Collectible(pygame.sprite.Sprite):
     def __init__(self, pos=(0, 0), size=30):
+        super().__init__()
         self.pos = pos
         self.size = size
         self.color = pygame.Color(255, 128, 0)
         self.surface = self.update_surface()
+        self.rect = self.surface.get_rect(topleft=(pos))
 
     def update_surface(self):
         surf = pygame.Surface((self.size, self.size))
@@ -108,7 +110,7 @@ class Collectible():
         return surf
 
     def draw(self, surface):
-        surface.blit(self.surface, self.pos)
+        surface.blit(self.surface, self.rect)
 
     
 def create_level_geo(screen):
