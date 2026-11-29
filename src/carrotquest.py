@@ -32,6 +32,9 @@ class Character(pygame.sprite.Sprite):
             if expanded_rect.clipline(self.prev_pos, self.rect.center):
                 global game_over
                 game_over = True
+        pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
+        for object in pick_up:
+            print("Picked up!")
         
 
     def _update_pos_up(self,surface, targets, collectibles):
@@ -46,12 +49,7 @@ class Character(pygame.sprite.Sprite):
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
             print("Picked up!")
-            object.change_color()
-            
-
-        
-                
-            
+    
 
     def _update_pos_left(self, surface, targets, collectibles):
         self.prev_pos = self.rect.center
@@ -62,6 +60,9 @@ class Character(pygame.sprite.Sprite):
             if expanded_rect.clipline(self.prev_pos, self.rect.center):
                 global game_over
                 game_over = True
+        pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
+        for object in pick_up:
+            print("Picked up!")
 
     def _update_pos_down(self, surface, targets, collectibles):
         self.prev_pos = self.rect.center
@@ -72,6 +73,9 @@ class Character(pygame.sprite.Sprite):
             if expanded_rect.clipline(self.prev_pos, self.rect.center):
                 global game_over
                 game_over = True
+        pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
+        for object in pick_up:
+            print("Picked up!")
 
 
 class Enemy(pygame.sprite.Sprite):
@@ -111,8 +115,8 @@ class Collectible(pygame.sprite.Sprite):
         self.pos = pos
         self.size = size
         self.color = pygame.Color(255, 128, 0)
-        self.surface = self.update_surface()
-        self.rect = self.surface.get_rect(topleft=(pos))
+        self.image = self.update_surface()
+        self.rect = self.image.get_rect(topleft=(pos))
 
     def update_surface(self):
         surf = pygame.Surface((self.size, self.size))
@@ -123,7 +127,7 @@ class Collectible(pygame.sprite.Sprite):
         surface.blit(self.surface, self.rect)
 
     def change_color(self):
-        self.surface.fill(pygame.Color(0, 150, 0))
+        self.image.fill(pygame.Color(0, 150, 0))
 
     
 def create_level_geo(screen):
@@ -234,9 +238,7 @@ def main():
         enemy1.draw(screen)
         enemy2.draw(screen)
         enemy3.draw(screen)
-        collectible1.draw(screen)
-        collectible2.draw(screen)
-        collectible3.draw(screen)
+        collectibles.draw(screen)
         if game_over == True:
             font_1 = pygame.font.SysFont("Arial", 200)
             text = font_1.render("You Lose", True, (255, 255, 255))
