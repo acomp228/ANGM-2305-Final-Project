@@ -4,6 +4,7 @@ import itertools
 
 game_over = False
 win_game = False
+collected = 0
 
 class Character(pygame.sprite.Sprite):
 
@@ -36,6 +37,10 @@ class Character(pygame.sprite.Sprite):
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
             print("Picked up!")
+            global collected
+            collected += 1
+            print(str(collected))
+            game_won()
         
 
     def _update_pos_up(self,surface, targets, collectibles):
@@ -50,6 +55,10 @@ class Character(pygame.sprite.Sprite):
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
             print("Picked up!")
+            global collected
+            collected += 1
+            print(str(collected))
+            game_won()
     
 
     def _update_pos_left(self, surface, targets, collectibles):
@@ -64,6 +73,11 @@ class Character(pygame.sprite.Sprite):
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
             print("Picked up!")
+            global collected
+            collected += 1
+            print(str(collected))
+            game_won()
+
 
     def _update_pos_down(self, surface, targets, collectibles):
         self.prev_pos = self.rect.center
@@ -77,6 +91,11 @@ class Character(pygame.sprite.Sprite):
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
             print("Picked up!")
+            global collected
+            collected += 1
+            print(str(collected))
+            game_won()
+
 
 
 class Enemy(pygame.sprite.Sprite):
@@ -158,6 +177,12 @@ def create_level_geo(screen):
         pygame.draw.line(screen, white, (x, 0), (x, 1000), 1)
     for y in range(0, 1000, 100):
         pygame.draw.line(screen, white, (0, y), (1000, y), 1)
+
+
+def game_won():
+    global collected, win_game
+    if collected == 3:
+        win_game = True
 
 
 def main():
@@ -262,6 +287,27 @@ def main():
             collectible3 = Collectible((837, 450))
             collectibles.add(collectible1, collectible2, collectible3)
             game_over = False
+        if win_game == True:
+            font_1 = pygame.font.SysFont("Arial", 200)
+            text = font_1.render("You Win", True, (255, 255, 255))
+            screen.blit(text, (200, 200))
+            pygame.display.flip()
+            pygame.time.wait(3000)
+            character = Character()
+            character.rect.topleft = (437, 950)
+            enemies.clear()
+            enemy1 = Enemy((237, 650))
+            enemypath1 = EnemyMovement(path1)
+            enemy2 = Enemy((237, 250))
+            enemypath2 = EnemyMovement(path2)
+            enemy3 = Enemy((737, 350))
+            enemypath3 = EnemyMovement(path3)
+            enemies = [enemy1, enemy2, enemy3]
+            collectible1 = Collectible((137, 450))
+            collectible2 = Collectible((437, 150))
+            collectible3 = Collectible((837, 450))
+            collectibles.add(collectible1, collectible2, collectible3)
+            win_game = False
         # Flip displays
         pygame.display.flip()
         # Have clock tick
