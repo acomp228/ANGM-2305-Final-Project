@@ -14,12 +14,15 @@ class Character(pygame.sprite.Sprite):
         self.size = size
         self.color = pygame.Color(255, 255, 0)
         self.surface = self.update_surface()
+        loaded_img = pygame.image.load("rabbit.jpg")
+        loaded_img = pygame.transform.scale(loaded_img, (30, 30))
+        img_rect = loaded_img.get_rect(center=(size// 2, size // 2))
+        self.surface.blit(loaded_img, img_rect)
         self.rect = self.surface.get_rect(topleft=(437, 950))
         self.prev_pos = self.rect.center
 
     def update_surface(self):
         surf = pygame.Surface((self.size, self.size))
-        surf.fill(self.color)
         return surf
 
     def draw(self, surface):
@@ -144,7 +147,7 @@ class Collectible(pygame.sprite.Sprite):
         return surf
 
     def draw(self, surface):
-        surface.blit(self.surface, self.rect)
+        surface.blit(self.image, self.rect)
 
     def change_color(self):
         self.image.fill(pygame.Color(0, 150, 0))
