@@ -14,7 +14,7 @@ class Character(pygame.sprite.Sprite):
         self.size = size
         self.color = pygame.Color(255, 255, 0)
         self.surface = self.update_surface()
-        loaded_img = pygame.image.load("rabbit.jpg")
+        loaded_img = pygame.image.load("rabbit.png")
         loaded_img = pygame.transform.scale(loaded_img, (30, 30))
         img_rect = loaded_img.get_rect(center=(size// 2, size // 2))
         self.surface.blit(loaded_img, img_rect)
@@ -23,6 +23,7 @@ class Character(pygame.sprite.Sprite):
 
     def update_surface(self):
         surf = pygame.Surface((self.size, self.size))
+        surf.fill((0, 150, 0))
         return surf
 
     def draw(self, surface):
@@ -193,6 +194,9 @@ def main():
     pygame.init()
     pygame.font.init()
     pygame.display.set_caption("Carrot Quest")
+    resolution = ((1000, 1000))
+    global screen
+    screen = pygame.display.set_mode(resolution)
     character = Character()
     enemy1 = Enemy((237, 650))
     path1 = [(237, 550), (237, 450), (237, 350), (237, 450), (237, 550), (237, 650)]
@@ -214,9 +218,6 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
     # Set resolution & create screen
-    resolution = ((1000, 1000))
-    global screen
-    screen = pygame.display.set_mode(resolution)
     # Start event loop
     global game_over
     global win_game
