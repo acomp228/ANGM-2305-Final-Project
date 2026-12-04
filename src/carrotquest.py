@@ -8,17 +8,17 @@ collected = 0
 
 class Character(pygame.sprite.Sprite):
 
-    def __init__(self, pos=(437, 950), size=30):
+    def __init__(self, pos=(425, 930), size=50):
         super().__init__()
         self.pos = pos
         self.size = size
         self.color = pygame.Color(255, 255, 0)
         self.surface = self.update_surface()
         loaded_img = pygame.image.load("rabbit.png")
-        loaded_img = pygame.transform.scale(loaded_img, (30, 30))
+        loaded_img = pygame.transform.scale(loaded_img, (50, 50))
         img_rect = loaded_img.get_rect(center=(size// 2, size // 2))
         self.surface.blit(loaded_img, img_rect)
-        self.rect = self.surface.get_rect(topleft=(437, 950))
+        self.rect = self.surface.get_rect(topleft=(425, 930))
         self.prev_pos = self.rect.center
 
     def update_surface(self):
@@ -303,7 +303,7 @@ def main():
             pygame.time.wait(3000)
             pygame.event.clear()
             character = Character()
-            character.rect.topleft = (437, 950)
+            character.rect.topleft = (425, 930)
             enemies.clear()
             enemy1 = Enemy((237, 650))
             enemypath1 = EnemyMovement(path1)
