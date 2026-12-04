@@ -213,9 +213,9 @@ def main():
     path3 = [(737, 450), (737, 550), (737, 650), (737, 550), (737, 450), (737, 350)]
     enemypath3 = EnemyMovement(path3)
     enemies = [enemy1, enemy2, enemy3]
-    collectible1 = Collectible((137, 450))
-    collectible2 = Collectible((437, 150))
-    collectible3 = Collectible((837, 450))
+    collectible1 = Collectible((125, 425))
+    collectible2 = Collectible((425, 125))
+    collectible3 = Collectible((825, 425))
     collectibles = pygame.sprite.Group()
     collectibles.add(collectible1, collectible2, collectible3)
     # Set up clock
@@ -283,7 +283,7 @@ def main():
             pygame.time.wait(3000)
             pygame.event.clear()
             character = Character()
-            character.rect.topleft = (437, 950)
+            character.rect.topleft = (425, 930)
             enemies.clear()
             enemy1 = Enemy((237, 650))
             enemypath1 = EnemyMovement(path1)
@@ -293,9 +293,9 @@ def main():
             enemypath3 = EnemyMovement(path3)
             enemies = [enemy1, enemy2, enemy3]
             collectibles.empty()
-            collectible1 = Collectible((137, 450))
-            collectible2 = Collectible((437, 150))
-            collectible3 = Collectible((837, 450))
+            collectible1 = Collectible((125, 425))
+            collectible2 = Collectible((425, 125))
+            collectible3 = Collectible((825, 425))
             collectibles.add(collectible1, collectible2, collectible3)
             collected = 0
             game_over = False
@@ -317,9 +317,9 @@ def main():
             enemypath3 = EnemyMovement(path3)
             enemies = [enemy1, enemy2, enemy3]
             collectibles.empty()
-            collectible1 = Collectible((137, 450))
-            collectible2 = Collectible((437, 150))
-            collectible3 = Collectible((837, 450))
+            collectible1 = Collectible((125, 425))
+            collectible2 = Collectible((425, 125))
+            collectible3 = Collectible((825, 425))
             collectibles.add(collectible1, collectible2, collectible3)
             collected = 0
             win_game = False
