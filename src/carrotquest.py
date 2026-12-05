@@ -206,15 +206,15 @@ def main():
     global screen
     screen = pygame.display.set_mode(resolution)
     character = Character()
-    enemy1 = Enemy((237, 650))
-    path1 = [(237, 550), (237, 450), (237, 350), (237, 450), (237, 550), (237, 650)]
+    enemy1 = Enemy((225, 625))
+    path1 = [(225, 525), (225, 425), (225, 325), (225, 425), (225, 525), (225, 625)]
     enemypath1 = EnemyMovement(path1)
-    enemy2 = Enemy((237, 250))
-    path2 = [(337, 250), (437, 250), (537, 250), (637, 250), (737, 250), (637,250),
-             (537, 250), (437, 250), (337, 250), (237, 250)]
+    enemy2 = Enemy((225, 225))
+    path2 = [(325, 225), (425, 225), (525, 225), (625, 225), (725, 225), (625, 225),
+             (525, 225), (425, 225), (325, 225), (225, 225)]
     enemypath2 = EnemyMovement(path2)
-    enemy3 = Enemy((737, 350))
-    path3 = [(737, 450), (737, 550), (737, 650), (737, 550), (737, 450), (737, 350)]
+    enemy3 = Enemy((725, 325))
+    path3 = [(725, 425), (725, 525), (725, 625), (725, 525), (725, 425), (725, 325)]
     enemypath3 = EnemyMovement(path3)
     enemies = [enemy1, enemy2, enemy3]
     collectible1 = Collectible((125, 425))
@@ -289,11 +289,11 @@ def main():
             character = Character()
             character.rect.topleft = (425, 930)
             enemies.clear()
-            enemy1 = Enemy((237, 650))
+            enemy1 = Enemy((225, 625))
             enemypath1 = EnemyMovement(path1)
-            enemy2 = Enemy((237, 250))
+            enemy2 = Enemy((225, 225))
             enemypath2 = EnemyMovement(path2)
-            enemy3 = Enemy((737, 350))
+            enemy3 = Enemy((725, 325))
             enemypath3 = EnemyMovement(path3)
             enemies = [enemy1, enemy2, enemy3]
             collectibles.empty()
@@ -313,11 +313,11 @@ def main():
             character = Character()
             character.rect.topleft = (425, 930)
             enemies.clear()
-            enemy1 = Enemy((237, 650))
+            enemy1 = Enemy((225, 625))
             enemypath1 = EnemyMovement(path1)
-            enemy2 = Enemy((237, 250))
+            enemy2 = Enemy((225, 225))
             enemypath2 = EnemyMovement(path2)
-            enemy3 = Enemy((737, 350))
+            enemy3 = Enemy((725, 325))
             enemypath3 = EnemyMovement(path3)
             enemies = [enemy1, enemy2, enemy3]
             collectibles.empty()
