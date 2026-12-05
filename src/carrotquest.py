@@ -31,8 +31,12 @@ class Character(pygame.sprite.Sprite):
         surface.blit(self.surface, self.rect)
 
     def _update_pos_right(self, surface, targets, collectibles):
+        global walkable_rects
         self.prev_pos = self.rect.center
         self.rect.x += 100
+        if self.rect.collidelist(walkable_rects) == -1:
+            self.rect.x -= 100
+            return
         surface.blit(self.surface, self.rect)
         for target in targets:
             expanded_rect = target.rect.inflate(self.rect.width, self.rect.height)
@@ -49,8 +53,12 @@ class Character(pygame.sprite.Sprite):
         
 
     def _update_pos_up(self,surface, targets, collectibles):
+        global walkable_rects
         self.prev_pos = self.rect.center
         self.rect.y -= 100
+        if self.rect.collidelist(walkable_rects) == -1:
+            self.rect.y += 100
+            return
         surface.blit(self.surface, self.rect)
         for target in targets:
             expanded_rect = target.rect.inflate(self.rect.width, self.rect.height)
@@ -67,8 +75,12 @@ class Character(pygame.sprite.Sprite):
     
 
     def _update_pos_left(self, surface, targets, collectibles):
+        global walkable_rects
         self.prev_pos = self.rect.center
         self.rect.x -= 100
+        if self.rect.collidelist(walkable_rects) == -1:
+            self.rect.x += 100
+            return
         surface.blit(self.surface, self.rect)
         for target in targets:
             expanded_rect = target.rect.inflate(self.rect.width, self.rect.height)
@@ -85,8 +97,12 @@ class Character(pygame.sprite.Sprite):
 
 
     def _update_pos_down(self, surface, targets, collectibles):
+        global walkable_rects
         self.prev_pos = self.rect.center
         self.rect.y += 100
+        if self.rect.collidelist(walkable_rects) == -1:
+            self.rect.y -= 100
+            return
         surface.blit(self.surface, self.rect)
         for target in targets:
             expanded_rect = target.rect.inflate(self.rect.width, self.rect.height)
