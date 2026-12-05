@@ -104,17 +104,21 @@ class Character(pygame.sprite.Sprite):
 
 class Enemy(pygame.sprite.Sprite):
 
-    def __init__(self, pos=(0,0), size=30):
+    def __init__(self, pos=(0,0), size=50):
         super().__init__()
         self.pos = pos
         self.size = size
         self.color = pygame.Color(255, 0, 0)
         self.surface = self.update_surface()
+        loaded_img = pygame.image.load("fox.png")
+        loaded_img = pygame.transform.scale(loaded_img, (50, 50))
+        img_rect = loaded_img.get_rect(center=(size// 2, size // 2))
+        self.surface.blit(loaded_img, img_rect)
         self.rect = self.surface.get_rect(topleft=(pos))
 
     def update_surface(self):
         surf = pygame.Surface((self.size, self.size))
-        surf.fill(self.color)
+        surf.fill((0, 150, 0))
         return surf
     
     def draw(self, surface):
