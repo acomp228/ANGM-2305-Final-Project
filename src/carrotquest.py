@@ -5,6 +5,7 @@ import itertools
 game_over = False
 win_game = False
 collected = 0
+walkable_rects = []
 
 class Character(pygame.sprite.Sprite):
 
@@ -169,22 +170,33 @@ def create_level_geo(screen):
     screen.fill(black)
     surf1 = pygame.Surface((200, 400))
     surf1.fill(green)
+    surf1_rect = surf1.get_rect(topleft=(400, 600))
     surf2 = pygame.Surface((100, 200))
     surf2.fill(green)
+    surf2_rect1 = surf2.get_rect(topleft=(300, 600))
+    surf2_rect2 = surf2.get_rect(topleft=(600, 600))
     surf3 = pygame.Surface((100, 500))
     surf3.fill(green)
+    surf3_rect1 = surf3.get_rect(topleft=(200, 200))
+    surf3_rect2 = surf3.get_rect(topleft=(700, 200))
     surf4 = pygame.Surface((100, 300))
     surf4.fill(green)
+    surf4_rect1 = surf4.get_rect(topleft=(100, 300))
+    surf4_rect2 = surf4.get_rect(topleft=(800, 300))
     surf5 = pygame.Surface((400, 200))
     surf5.fill(green)
-    screen.blit(surf1, (400, 600))
-    screen.blit(surf2, (300, 600))
-    screen.blit(surf2, (600, 600))
-    screen.blit(surf3, (200, 200))
-    screen.blit(surf3, (700, 200))
-    screen.blit(surf4, (100, 300))
-    screen.blit(surf4, (800, 300))
-    screen.blit(surf5, (300, 100))
+    surf5_rect = surf5.get_rect(topleft=(300, 100))
+    global walkable_rects
+    walkable_rects = [surf1_rect, surf2_rect1, surf2_rect2, surf3_rect1, surf3_rect2, surf4_rect1,
+                      surf4_rect2, surf5_rect]
+    screen.blit(surf1, surf1_rect)
+    screen.blit(surf2, surf2_rect1)
+    screen.blit(surf2, surf2_rect2)
+    screen.blit(surf3, surf3_rect1)
+    screen.blit(surf3, surf3_rect2)
+    screen.blit(surf4, surf4_rect1)
+    screen.blit(surf4, surf4_rect2)
+    screen.blit(surf5, surf5_rect)
     for x in range(0, 1000, 100):
         pygame.draw.line(screen, white, (x, 0), (x, 1000), 1)
     for y in range(0, 1000, 100):
