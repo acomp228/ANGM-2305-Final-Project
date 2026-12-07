@@ -45,10 +45,8 @@ class Character(pygame.sprite.Sprite):
                 game_over = True
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
-            print("Picked up!")
             global collected
             collected += 1
-            print(str(collected))
             game_won()
         return True
         
@@ -68,10 +66,8 @@ class Character(pygame.sprite.Sprite):
                 game_over = True
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
-            print("Picked up!")
             global collected
             collected += 1
-            print(str(collected))
             game_won()
         return True
     
@@ -91,10 +87,8 @@ class Character(pygame.sprite.Sprite):
                 game_over = True
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
-            print("Picked up!")
             global collected
             collected += 1
-            print(str(collected))
             game_won()
         return True
 
@@ -114,10 +108,8 @@ class Character(pygame.sprite.Sprite):
                 game_over = True
         pick_up = pygame.sprite.spritecollide(self, collectibles, dokill=True)
         for object in pick_up:
-            print("Picked up!")
             global collected
             collected += 1
-            print(str(collected))
             game_won()
         return True
 
@@ -230,7 +222,6 @@ def game_won():
 
 
 def main():
-    # Initialize pygame
     pygame.init()
     pygame.font.init()
     pygame.display.set_caption("Carrot Quest")
@@ -254,17 +245,13 @@ def main():
     collectible3 = Collectible((825, 425))
     collectibles = pygame.sprite.Group()
     collectibles.add(collectible1, collectible2, collectible3)
-    # Set up clock
     clock = pygame.time.Clock()
     dt = 0
-    # Set resolution & create screen
-    # Start event loop
     global game_over
     global win_game
     global collected
     running = True
     while running:
-        # Define key press behavior
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -304,7 +291,6 @@ def main():
                         enemy2.update_position(new_pos1, screen)
                         new_pos2 = enemypath3.get_next_path()
                         enemy3.update_position(new_pos2, screen)
-        # Fill screen & draw appropriate level geo
         create_level_geo(screen)
         character.draw(screen)
         enemy1.draw(screen)
@@ -359,11 +345,8 @@ def main():
             collectibles.add(collectible1, collectible2, collectible3)
             collected = 0
             win_game = False
-        # Flip displays
         pygame.display.flip()
-        # Have clock tick
         clock.tick(12)
-    # Quit pygame after event loop is set to false
     pygame.quit()
     sys.exit()
 
