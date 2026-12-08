@@ -1,7 +1,7 @@
 # Carrot Quest
 
 ## Demo
-Demo Video: <URL>
+Demo Video: <https://youtu.be/STrZC9kFIi4>
 
 ## Github Repository
 Github Repo: <https://github.com/acomp228/ANGM-2305-Final-Project>
@@ -18,7 +18,7 @@ The three main classes (Character, Enemy, & Collectibles) each use the Sprite mo
 between these classes, which was the primary gameplay feature. I had to designate rect's for each instance of these classes, and then
 moved the rects based on player input. The player has the ability to move up, down, left, or right, depending on arrow key input. Enemies
 move based on the same inputs, but instead of moving in a different direction, every movement input moves them to the next coordinates on
-a list of coordinates. Both players and enemies move 100 units in whatever direction with each input, giving the impression that they are
+a list of coordinates. Both players and enemies move 100 pixels in whatever direction with each input, giving the impression that they are
 specifically moving to a new grid space with each movement, like pieces on a board game. I also gave each of the surfaces that make up the
 "level geometry" a rect, which I then compiled into a list called "walkable_surfaces". I then ran a test every time the player moved to see
 if they had landed on a walkable surface or not. If not, they moved back to their original position, and enemies were not told to move, ensuring
@@ -26,8 +26,8 @@ that players effectively cannot leave the active game area.
 
 The player "wins" the game by collecting all of the carrots on the map, which increment a variable that when it reaches the total number of collectibles
 in a level, triggers specific "win_game" logic in the main function. The player loses the game by colliding with an enemy. Since both the enemies and players
-are moving by units of 100, I could not utilize a simple collision detection, as they didn't actually touch each other. Instead I utilized a line trace from 
-the players original position and the new position 100 units away. If that line collided with an enemy after movement, meaning that the player and enemy had 
+are moving by distances of 100, I could not utilize a simple collision detection, as they didn't actually touch each other. Instead I utilized a line trace from 
+the players original position and the new position 100 pixels away. If that line collided with an enemy after movement, meaning that the player and enemy had 
 passed each other, that was counted as the collision to lose the game. Both winning and losing the game resets the level back to it's original state, as there
 is currently only one playable level.
 
